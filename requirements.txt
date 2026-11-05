@@ -1,0 +1,21 @@
+Langchain
+Langsmith
+Langgraph
+Langchain_community
+Langchain-groq
+Python-dotenv
+Pypdf
+Pymupdf
+ipykernel
+streamlit
+fastapi
+Langserve
+uvicorn
+bs4
+wikipedia
+arxiv
+langchain-huggingface #sentence-transformers
+tqdm
+chromadb
+faiss
+pytesseract pillow
