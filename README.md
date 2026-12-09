@@ -1,233 +1,157 @@
 # Enterprise Multi-Source RAG Assistant
 
-An enterprise-oriented Retrieval-Augmented Generation (RAG) assistant that enables users to retrieve and query information from multiple knowledge sources, including PDF documents, web content, and research resources.
+An AI-powered Retrieval-Augmented Generation (RAG) application that allows users to retrieve information and generate context-aware answers from multiple knowledge sources through a unified interface.
 
 ## Overview
 
-This project implements a multi-source RAG pipeline that combines document ingestion, text chunking, semantic embeddings, vector search, retrieval, and large language models to generate context-aware responses.
+The Enterprise Multi-Source RAG Assistant integrates information from different sources into a single retrieval pipeline. It uses LangChain for document processing, Hugging Face for embeddings, ChromaDB for vector storage, and Groq LLMs for response generation.
 
-The system is designed to provide grounded answers based on retrieved knowledge while maintaining source attribution for improved transparency and reliability.
+Users can ask questions through a Streamlit interface and receive answers grounded in retrieved document context.
 
 ## Key Features
 
-- Multi-source knowledge retrieval
-- PDF document processing
-- Web content ingestion
-- Research content retrieval
-- Semantic text embeddings
-- Vector database-based retrieval
-- Retrieval-Augmented Generation
-- Source attribution
-- Configurable retrieval parameters
-- LLM-powered question answering
-- Streamlit-based interface
-- FastAPI-based backend/API components
+- **Multi-Source Document Ingestion**
+  - Research papers from Arxiv
+  - Wikipedia articles
+  - Website URLs
+  - PDF documents
 
-## Architecture
+- **Document Processing**
+  - Text extraction
+  - Recursive character-based text splitting
+  - Configurable chunk size and overlap
 
-```text
-                 ┌─────────────────────┐
-                 │    User Question    │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   Query Processing  │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-        ┌──────────────────────────────────────┐
-        │         Multi-Source Retrieval      │
-        │                                      │
-        │   PDFs   │   Web   │   Research    │
-        └──────────────────┬───────────────────┘
-                           │
-                           ▼
-                 ┌─────────────────────┐
-                 │   Text Chunking     │
-                 │   + Embeddings      │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │    Vector Store     │
-                 │  ChromaDB / FAISS   │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │     Retriever       │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │        LLM          │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │ Answer + Sources    │
-                 └─────────────────────┘
-```
+- **Vector Embeddings**
+  - Hugging Face Sentence Transformers
 
-## RAG Pipeline
+- **Vector Database**
+  - ChromaDB for storing and retrieving document embeddings
 
-The system follows the following workflow:
+- **Retrieval-Augmented Generation**
+  - Semantic similarity-based retrieval
+  - Context-aware answer generation
+  - Source-aware responses
 
-1. Load documents from supported knowledge sources.
-2. Extract and preprocess the available content.
-3. Split documents into smaller chunks using a recursive text splitter.
-4. Generate semantic embeddings for the chunks.
-5. Store embeddings in vector databases.
-6. Retrieve the most relevant chunks for a user query.
-7. Pass the retrieved context to the language model.
-8. Generate a grounded response.
-9. Return the answer along with relevant source information.
+- **Interactive Interface**
+  - Streamlit-based user interface
+  - Question-answering workflow
+  - Retrieved source references
 
 ## Technology Stack
 
-### Programming
-- Python
-
-### Generative AI / RAG
-- LangChain
-- Large Language Models
-- Retrieval-Augmented Generation
-- Prompt engineering
-
-### Embeddings
-- Hugging Face
-- Sentence Transformers
-- `sentence-transformers/all-MiniLM-L6-v2`
-
-### Vector Search
-- ChromaDB
-- FAISS
-
-### Application
-- FastAPI
-- Streamlit
-
-### Data Processing
-- PyMuPDF
-- Web loaders
-- Document loaders
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| LLM Framework | LangChain |
+| LLM Provider | Groq |
+| Embedding Model | Hugging Face Sentence Transformers |
+| Vector Database | ChromaDB |
+| Frontend | Streamlit |
+| Document Sources | Arxiv, Wikipedia, Web, PDF |
+| Dependency Management | uv |
 
 ## Project Structure
 
 ```text
 enterprise-multi-source-rag-assistant/
 │
-├── Chatbot/
-│   └── APIs/
-│       ├── client.py
-│       ├── fapp.py
-│       └── app.py
+├── Chatbot/                  # Previous chatbot implementation
 │
-├── notebooks/
-│   ├── RagPipeline.ipynb
-│   └── multidpfrags.ipynb
-│
-├── main.py
-├── pyproject.toml
-├── requirements.txt
-├── .env.example
+├── main.py                   # Multi-source RAG application
+├── Basics.ipynb              # Learning and experimentation notebook
+├── pyproject.toml             # Project dependencies
+├── uv.lock                    # Locked dependency versions
+├── requirements.txt           # Python requirements
+├── .python-version            # Python version
 ├── .gitignore
 └── README.md
 ```
 
-## Configuration
+## Installation and Setup
 
-Create a `.env` file in the project root and add the required API credentials.
-
-Example:
-
-```env
-GROQ_API_KEY=your_api_key_here
-```
-
-API keys should never be committed to the repository.
-
-A `.env.example` file is provided as a template for configuring the application.
-
-## Installation
-
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Shivamh23/enterprise-multi-source-rag-assistant.git
 cd enterprise-multi-source-rag-assistant
 ```
 
-Create a virtual environment:
+### 2. Install uv
 
 ```bash
-python -m venv venv
+pip install uv
 ```
 
-Activate the environment on Windows:
+### 3. Install Dependencies
 
 ```bash
-venv\Scripts\activate
+uv sync
 ```
 
-Install dependencies:
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Never commit your API keys or `.env` file.
+
+### 5. Run the Application
 
 ```bash
-pip install -r requirements.txt
+uv run streamlit run main.py
 ```
 
-## Running the Application
+## RAG Pipeline Architecture
 
-After configuring the required environment variables, run the appropriate application entry point.
-
-For the Streamlit interface:
-
-```bash
-streamlit run main.py
+```text
+Arxiv ────────┐
+Wikipedia ────┤
+Website ──────┼──> Document Loading
+PDF ──────────┘
+                     |
+                     v
+              Text Splitting
+                     |
+                     v
+             Hugging Face Embeddings
+                     |
+                     v
+                ChromaDB
+                     |
+                     v
+              Similarity Retrieval
+                     |
+                     v
+              Retrieved Context
+                     |
+                     v
+                 Groq LLM
+                     |
+                     v
+             Contextual Answer
+                     |
+                     v
+               Streamlit UI
 ```
-
-For API-based components, use the relevant FastAPI application provided in the `Chatbot/APIs` directory.
-
-## Example Use Cases
-
-The assistant can be used for:
-
-- Question answering over technical PDF documents
-- Searching information across multiple knowledge sources
-- Research-oriented question answering
-- Enterprise knowledge-base assistants
-- Grounded LLM applications
-
-## Challenges Addressed
-
-### 1. Handling Multiple Knowledge Sources
-
-Different sources can have different document structures and content formats. The pipeline standardizes the extracted content before indexing it.
-
-### 2. Retrieval Quality
-
-Retrieval quality depends heavily on chunk size, embedding models, and retriever configuration. These parameters were tuned to improve the relevance of retrieved context.
-
-### 3. Context Grounding
-
-The RAG architecture provides retrieved context to the LLM instead of relying solely on the model's pretrained knowledge.
-
-### 4. Source Attribution
-
-Retrieved sources are retained so that generated responses can be associated with the underlying knowledge used during generation.
 
 ## Future Improvements
 
-- Hybrid keyword + semantic retrieval
-- Reranking of retrieved documents
-- RAG evaluation using retrieval and generation metrics
-- OCR support for scanned documents
-- Conversation memory
-- Production deployment
-- Authentication and access control
-- Monitoring and observability
+- Hybrid search and metadata filtering
+- RAG evaluation using retrieval and answer-quality metrics
+- Improved document parsing for tables and scanned PDFs
+- Reranking and retrieval optimization
+- Conversational memory
+- Deployment and monitoring
 
-## Disclaimer
+## Author
 
-This project is intended for educational, portfolio, and experimentation purposes. API credentials and private documents should not be committed to the repository.
+**Shivam Saini**
+
+GitHub: [@Shivamh23](https://github.com/Shivamh23)
+
+---
+
+*Built to explore practical applications of Retrieval-Augmented Generation and multi-source knowledge retrieval.*
